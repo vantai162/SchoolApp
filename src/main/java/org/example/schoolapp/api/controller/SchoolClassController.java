@@ -60,5 +60,10 @@ public class SchoolClassController {
         return ResponseEntity.ok().build();
     }
 
+    @DeleteMapping("/classes/{id}")
+    public ResponseEntity<Void> deleteClass(@PathVariable Integer id) {
+        schoolClassService.deleteClass(id);
+        return ResponseEntity.noContent().build();
+    }
 
 }
