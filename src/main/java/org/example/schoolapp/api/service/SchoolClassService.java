@@ -49,4 +49,9 @@ public class SchoolClassService {
         schoolClassRepository.save(schoolClass);
         return new SchoolClassDto(schoolClass.getId(), schoolClass.getClassName() ,schoolClass.getTeacher().getName());
     }
+
+    public void deleteClass(Integer id){
+        SchoolClass schoolClass = schoolClassRepository.findById(id).orElseThrow();
+        schoolClassRepository.delete(schoolClass);
+    }
 }

@@ -54,6 +54,12 @@ public class SchoolClassController {
         return schoolClassService.createClass(request);
     }
 
+    @DeleteMapping("/classes/{id}")
+    public ResponseEntity<Void> deleteClass(@PathVariable Integer id){
+        schoolClassService.deleteClass(id);
+        return ResponseEntity.ok().build();
+    }
+
     @PostMapping("/classes/enroll")
     public ResponseEntity<Void> enrollClass(@RequestBody EnrollStudentRequest request){
         enrollmentService.enrollStudent(request);
